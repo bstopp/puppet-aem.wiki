@@ -21,7 +21,7 @@ By default, the AEM Module will manage the home directory specified in the resou
 ~~~
 aem::instance { 'aem' :
   source      => '/path/to/aem-quickstart.jar',
-  home   => '/opt/aem/author',
+  home        => '/opt/aem/author',
   manage_home => false,
 }
 ~~~

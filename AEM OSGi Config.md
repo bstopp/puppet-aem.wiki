@@ -9,7 +9,7 @@ This example sets the Referrer Filter to allow the host *author.localhost* and *
 
 ~~~
 $cfgs = {
-  'allow.hosts'    => ['author.localhost', 'vagrant.localhost']
+  'allow.hosts' => ['author.localhost', 'vagrant.localhost']
 }
 
 aem::osgi::config { 'org.apache.sling.security.impl.ReferrerFilter' :
@@ -30,19 +30,20 @@ If **type** is set to *console*, the provider will use a API call to the Felix W
 
 Setting the **handle_missing** parameter to *remove* will delete any existing settings and only pass the specified parameters.
 
-By default the AEM <<blah>> Service is configured with:
+By default the Sling Default Get Servlet is configured with:
 
-* 
-* 
-* 
+* aliases => *xml:pdf*
+* index.files => *[ 'index', 'index.html' ]*
+* enable.json => *true*
+* json.maximumresults => *1000*
 
 The following will remove all of the values above and replace it with:
 
-* 
+* index.files => *[ 'index', 'index.html', 'index.htm' ]*
 
 ~~~
 $cfgs = {
-  'allow.hosts'    => ['author.localhost', 'vagrant.localhost']
+  'index.files' => [ 'index', 'index.html', 'index.htm' ]
 }
 
 aem::osgi::config { 'org.apache.sling.security.impl.ReferrerFilter' :
@@ -60,21 +61,23 @@ aem::osgi::config { 'org.apache.sling.security.impl.ReferrerFilter' :
 
 Setting the **handle_missing** parameter to *merge* will ensure any already existing parameters are still set, even if not specified in the Puppet resource definition.
 
-By default the AEM <<blah>> Service is configured with:
+By default the Sling Default Get Servlet is configured with:
 
-* 
-* 
-* 
+* aliases => *xml:pdf*
+* index.files => *[ 'index', 'index.html' ]*
+* enable.json => *true*
+* json.maximumresults => *1000*
 
-The following will configure the service with:
+The following will remove all of the values above and replace it with:
 
-* 
-* 
-* 
+* aliases => *xml:pdf*
+* index.files => *[ 'index', 'index.html', 'index.htm' ]*
+* enable.json => *true*
+* json.maximumresults => *1000*
 
 ~~~
 $cfgs = {
-  'allow.hosts'    => ['author.localhost', 'vagrant.localhost']
+  'index.files' => [ 'index', 'index.html', 'index.htm' ]
 }
 
 aem::osgi::config { 'org.apache.sling.security.impl.ReferrerFilter' :
