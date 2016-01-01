@@ -11,14 +11,3 @@ aem::instance { 'aem' :
 
 It configures AEM with the following:
 
-**Home Directory:** /opt/aem
-**User:** 'aem'
-**Installation group:** 'aem'
-**
-
-|   |   |
-|---|---|
-|   |   |
-|   |   |
-|   |   |
-|   |   |
