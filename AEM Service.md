@@ -1,96 +1,95 @@
 
-## Aem::Instance
-
-The `aem::instance` resource definition is used to install and manage an AEM instance. An AEM installation is considered complete when the following steps have occurred:
-
-* Unpacking the source file (See [documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/custom-standalone-install.html#Further options available from the Quickstart file).)
-* Configuring the start script (See [documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/command-line-start-and-stop.html).)
-* Starting & Stopping the server, creating base repository.
-
-_Configuring an AEM installation where an unmanaged one exists is undefined (Theoretically it should work)._
+The `aem::service` resource allows you can create and manage Puppet service defintion separate from using the `aem::instance` *status* parameter. 
 
 
-#### Minimal Definition
+## Enabled Service Example
 
-This is the minimal required `aem::instance` resource definition to install AEM. The default property values will be used, and the installation user:group will be `aem:aem`. This user and group will be created. The AEM instance will be installed to `/opt/aem`, which will also be created. A service definition wil be created (named *'aem-aem'*), enabled andrunning. 
+Enable AEM Service, using separate resource configuration:
 
 ~~~
 aem::instance { 'aem' :
   source => '/path/to/aem-quickstart.jar',
+  service => 'unmanaged',
 }
+
+aem::service { 'aem' :
+  home   => '/opt/aem,
+}
+
+Aem::Instance['aem'] ~> Aem::Service['aem']
 ~~~
 
-#### Specific User/Group Example
+## Disabled Service Example
 
-You can optionally specify either a user and/or group to own the installation. This user and/or group will be used when executing the installation process. (Normal policies apply, see Puppet Provider _execute(*args)_ DSL defintion.)
+AEM Service is not running, and not enabled it on boot:
 
 ~~~
 aem::instance { 'aem' :
   source => '/path/to/aem-quickstart.jar',
-  user   => 'vagrant',
-  group  => 'vagrant',
+  service => 'unmanaged',
 }
+
+aem::service { 'aem' :
+  home   => '/opt/aem',
+  status => 'disabled',
+}
+
+Aem::Instance['aem'] ~> Aem::Service['aem']
 ~~~
 
-#### Specify type Example
+## Running Service Example
 
-You can specify the type of AEM installation to create. This is either `author` or `publish`. Once an instance is created, changing the defintion will update the associated configuration script. However this update will have no impact on the operation of the AEM instance. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/configuring/configure-runmodes.html#Installation Run Modes))
+AEM Service is running, but not enabled it on boot:
 
 ~~~
 aem::instance { 'aem' :
   source => '/path/to/aem-quickstart.jar',
-  type   => 'publish',
+  service => 'unmanaged',
 }
+
+aem::service { 'aem' :
+  home   => '/opt/aem',
+  status => 'running',
+}
+
+Aem::Instance['aem'] ~> Aem::Service['aem']
 ~~~
 
-#### Specify port Example
+## Custom User/Group Service Example
 
-You can specify the port on which AEM will listen. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/custom-standalone-install.html#Changing the Port Number by Renaming the File))
+In the event you changed the default AEM user/group.
 
 ~~~
 aem::instance { 'aem' :
-  source => '/path/to/aem-quickstart.jar',
-  port   => 8080,
+  source  => '/path/to/aem-quickstart.jar',
+  service => 'unmanaged',
+  user    => 'vagrant',
+  group   => 'vagrant',
 }
+
+aem::service { 'aem' :
+  home   => '/opt/aem,
+  user    => 'vagrant',
+  group   => 'vagrant',
+}
+
+Aem::Instance['aem'] ~> Aem::Service['aem']
 ~~~
 
-#### Specify runmodes Example
+## Custom Home Directory Service Example
 
-You can specify additional runmodes for the AEM instance. See notes on *runmodes* usage with respect to *type* and *sample_content*. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/configuring/configure-runmodes.html#Customized Run Modes))
+In the event you changed the default AEM installation folder:
 
 ~~~
 aem::instance { 'aem' :
-  source   => '/path/to/aem-quickstart.jar',
-  runmodes => ['dev', 'server', 'mock'],
+  source  => '/path/to/aem-quickstart.jar',
+  service => 'unmanaged',
+  home    => '/opt/aem/author',
 }
-~~~
 
-#### Specify samplecontent Example
-
-You can disable the sample content (Geometrixx) that comes with AEM. See notes on *sample_content* usage with respect to *runmodes*. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/configuring/configure-runmodes.html#Using samplecontent and nosamplecontent))
-
-~~~
-aem::instance { 'aem' :
-  source         => '/path/to/aem-quickstart.jar',
-  sample_content => false,
+aem::service { 'aem' :
+  home    => '/opt/aem/author',
 }
-~~~
 
-#### Specify License Example
-
-This is an example for defining an AEM instance, and a license.
-
-~~~
-# Add Instance
-aem::instance { 'aem' :
-  source         => '/path/to/aem-quickstart.jar',
-  sample_content => false,
-}
-# Add License
-aem::license { 'aem' :
-  customer    => 'Customer Name',
-  home        => '/opt/aem',
-  license_key => 'enter-your-key-here',
-  version     => '6.1.0',
-}
+Aem::Instance['aem'] ~> Aem::Service['aem']
 ~~~

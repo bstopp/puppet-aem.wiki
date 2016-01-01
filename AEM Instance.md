@@ -10,9 +10,16 @@ _Configuring an AEM installation where an unmanaged one exists is undefined (The
 #### Examples
 
 * [Minimal](Minimal)
+* [Home Directory](Home Directory)
 * [User/Group](User Group)
 * [Type](Type)
 * [Port](Port)
-* [Runmodes](Runmodes)
 * [Samplecontent](Samplecontent)
+* [JVM Memory](JVM Memory)
+* [Sevice Configruation](Service Configuration)
+* [Runmodes](Runmodes)
+* [Context Root](Context Root)
+* [Debug Port](Debug Port)
+* [JVM Options](JVM Options)
+* [OSGi Configurations](OSGi Configurations)
 

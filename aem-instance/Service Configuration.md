@@ -1,0 +1,45 @@
+
+## Unmanaged Service Example
+
+By default a Puppet service will be created and started for AEM. You can disable this entirely:
+
+~~~
+aem::instance { 'aem' :
+  source => '/path/to/aem-quickstart.jar',
+  service => 'unmanaged'
+}
+~~~
+
+**AEM will be configured as defined in the [Minimal Example](https://github.com/bstopp/puppet-aem/wiki/Minimal), with the following changes:**
+
+* No Puppet service resource will be created, and it's running state will not be changed.
+
+## Disabled Service Example
+
+You can also ensure AEM Service is not running, and not enabled it on boot:
+
+~~~
+aem::instance { 'aem' :
+  source => '/path/to/aem-quickstart.jar',
+  service => 'disabled'
+}
+~~~
+
+**AEM will be configured as defined in the [Minimal Example](https://github.com/bstopp/puppet-aem/wiki/Minimal), with the following changes:**
+
+* A Puppet service resource will be created, but it'll be disabled and not running.
+
+## Running Service Example
+
+AEM can be running, but not enabled on boot:
+
+~~~
+aem::instance { 'aem' :
+  source => '/path/to/aem-quickstart.jar',
+  service => 'running'
+}
+~~~
+
+**AEM will be configured as defined in the [Minimal Example](https://github.com/bstopp/puppet-aem/wiki/Minimal), with the following changes:**
+
+* A Puppet service resource will be created, but it'll be disabled (not running on boot), but currently running.

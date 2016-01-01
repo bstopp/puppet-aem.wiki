@@ -1,19 +1,7 @@
 
-## Minimal Example
+## Specific User/Group Example
 
-This is the minimal required `aem::instance` resource definition to install AEM. 
-
-The default property values will be used, and the installation user:group will be `aem:aem`. This user and group will be created. The AEM instance will be installed to `/opt/aem`, which will also be created. A service definition wil be created (named *'aem-aem'*), enabled andrunning. 
-
-~~~
-aem::instance { 'aem' :
-  source => '/path/to/aem-quickstart.jar',
-}
-~~~
-
-#### Specific User/Group Example
-
-You can optionally specify either a user and/or group to own the installation. This user and/or group will be used when executing the installation process. (Normal policies apply, see Puppet Provider _execute(*args)_ DSL defintion.)
+This example shows how to customize the user/group which own the files in the installation. (Normal policies apply, see Puppet Provider _execute(*args)_ DSL defintion.)
 
 ~~~
 aem::instance { 'aem' :
@@ -23,65 +11,25 @@ aem::instance { 'aem' :
 }
 ~~~
 
-#### Specify type Example
+**AEM will be configured as defined in the [Minimal Example](https://github.com/bstopp/puppet-aem/wiki/Minimal), with the following changes:**
 
-You can specify the type of AEM installation to create. This is either `author` or `publish`. Once an instance is created, changing the defintion will update the associated configuration script. However this update will have no impact on the operation of the AEM instance. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/configuring/configure-runmodes.html#Installation Run Modes))
+* Run using user/group: vagrant/vagrant
 
-~~~
-aem::instance { 'aem' :
-  source => '/path/to/aem-quickstart.jar',
-  type   => 'publish',
-}
-~~~
+## Managing User/Group Example
 
-#### Specify port Example
-
-You can specify the port on which AEM will listen. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/custom-standalone-install.html#Changing the Port Number by Renaming the File))
+By default, the AEM Module will manage the user/group specified in the resource defintion. This can be disabled using the *manage_** attributes.
 
 ~~~
 aem::instance { 'aem' :
-  source => '/path/to/aem-quickstart.jar',
-  port   => 8080,
+  source       => '/path/to/aem-quickstart.jar',
+  manage_group => false,
+  manage_user  => false,
+  user         => 'vagrant',
+  group        => 'vagrant',
 }
 ~~~
 
-#### Specify runmodes Example
+**AEM will be configured as defined in the [Minimal Example](https://github.com/bstopp/puppet-aem/wiki/Minimal), with the following changes:**
 
-You can specify additional runmodes for the AEM instance. See notes on *runmodes* usage with respect to *type* and *sample_content*. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/configuring/configure-runmodes.html#Customized Run Modes))
-
-~~~
-aem::instance { 'aem' :
-  source   => '/path/to/aem-quickstart.jar',
-  runmodes => ['dev', 'server', 'mock'],
-}
-~~~
-
-#### Specify samplecontent Example
-
-You can disable the sample content (Geometrixx) that comes with AEM. See notes on *sample_content* usage with respect to *runmodes*. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/configuring/configure-runmodes.html#Using samplecontent and nosamplecontent))
-
-~~~
-aem::instance { 'aem' :
-  source         => '/path/to/aem-quickstart.jar',
-  sample_content => false,
-}
-~~~
-
-#### Specify License Example
-
-This is an example for defining an AEM instance, and a license.
-
-~~~
-# Add Instance
-aem::instance { 'aem' :
-  source         => '/path/to/aem-quickstart.jar',
-  sample_content => false,
-}
-# Add License
-aem::license { 'aem' :
-  customer    => 'Customer Name',
-  home        => '/opt/aem',
-  license_key => 'enter-your-key-here',
-  version     => '6.1.0',
-}
-~~~
+* Run using user/group: vagrant/vagrant
+* The home directory be created and managed via Puppet; user and group will *not*.
