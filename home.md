@@ -6,7 +6,7 @@ The AEM module installs, configures and manages AEM installations, licenses, and
 
 ### Usage Examples
 
-* [aem::instance](defines/aem-instance.md)
-* [aem::license](defines/aem-license.md)
-* [aem::service](defines/aem-service.md)
-* [aem::osgi::config](defines/aem-osgi-config.md)
+* [aem::instance](defines/aem-instance)
+* [aem::license](defines/aem-license)
+* [aem::service](defines/aem-service)
+* [aem::osgi::config](defines/aem-osgi-config)

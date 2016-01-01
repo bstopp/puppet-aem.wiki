@@ -11,10 +11,10 @@ _Configuring an AEM installation where an unmanaged one exists is undefined (The
 
 #### Examples
 
-* [Minimal](aem-instance/minimal.md)
-* [User/Group](aem-instance/user-group.md)
-* [Type](aem-instance/type.md)
-* [Port](aem-instance/port.md)
-* [Runmodes](aem-instance/runmodes.md)
-* [Samplecontent](aem-instance/samplecontent.md)
+* [Minimal](aem-instance/minimal)
+* [User/Group](aem-instance/user-group)
+* [Type](aem-instance/type)
+* [Port](aem-instance/port)
+* [Runmodes](aem-instance/runmodes)
+* [Samplecontent](aem-instance/samplecontent)
 
