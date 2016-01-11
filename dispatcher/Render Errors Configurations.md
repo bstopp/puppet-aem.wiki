@@ -3,6 +3,11 @@
 
 [See Documentation](https://docs.adobe.com/docs/en/dispatcher/disp-config.html#Handling%20Render%20Connection%20Errors)
 
+* [Health Check Example](#health-check-example)
+* [Page Retry Delay Example](#page-retry-delay-example)
+* [Page Retry Count Example](#page-retry-count-example)
+* [Failover Example](#failover-example)
+
 ### Health Check Example
 
 [See Documentation](https://docs.adobe.com/docs/en/dispatcher/disp-config.html#Specifying%20a%20Health%20Check%20Page)
