@@ -13,5 +13,5 @@ The `aem::dispatcher::farm` resource allows you to configure a Dispatcher Farm d
 * [Propagate Synd Post](Propagate Synd Post)
 * [Cache Rules](Cache Rules)
 * [Statistics](Statistics)
-* [Sticky Connections](Sticky Conntections)
+* [Sticky Connections](Sticky Connections)
 * [Render Errors Configurations](Render Errors Configurations)
