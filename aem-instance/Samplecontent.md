@@ -3,7 +3,7 @@
 
 You can disable the sample content (Geometrixx) that comes with AEM. This sets the additional runmode `samplecontent` or `nosamplecontent` depending on the parameter value. Once an instance is created, changing the defintion will update the associated configuration script. However this update will have no impact on the operation of the AEM instance. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/configuring/configure-runmodes.html#Using samplecontent and nosamplecontent))
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source         => '/path/to/aem-quickstart.jar',
   sample_content => false,

@@ -11,7 +11,7 @@ If the **type** is set to *file*, a file will be created in the *<home>/crx-quic
 
 This example sets the Referrer Filter to allow the host *author.localhost* and *vagrant.localhost*.
 
-~~~
+~~~ puppet
 $cfgs = {
   'allow.hosts' => ['author.localhost', 'vagrant.localhost']
 }
@@ -46,7 +46,7 @@ The following will remove all of the values above and replace it with:
 
 * index.files => *[ 'index', 'index.html', 'index.htm' ]*
 
-~~~
+~~~ puppet
 $cfgs = {
   'index.files' => [ 'index', 'index.html', 'index.htm' ]
 }
@@ -80,7 +80,7 @@ The following will remove all of the values above and replace it with:
 * enable.json => *true*
 * json.maximumresults => *1000*
 
-~~~
+~~~ puppet
 $cfgs = {
   'index.files' => [ 'index', 'index.html', 'index.htm' ]
 }

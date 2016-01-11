@@ -3,7 +3,7 @@
 
 You can start with arbitrary JVM Memory options.
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source       => '/path/to/aem-quickstart.jar',
   jvm_mem_opts => '-Xmx4096m'
@@ -18,7 +18,7 @@ aem::instance { 'aem' :
 
 If you're running on Java 7 or lower, you may still need to specify Perm Gen size: 
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source       => '/path/to/aem-quickstart.jar',
   jvm_mem_opts => '-Xmx4096m -XX:MaxPermSize=1024m'

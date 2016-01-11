@@ -3,7 +3,7 @@
 
 You can specify the context root for URL resolution. (See [Sling documentation](https://sling.apache.org/documentation/the-sling-engine/the-sling-launchpad.html#command-line-options))
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source       => '/path/to/aem-quickstart.jar',
   context_root => 'custom-path'

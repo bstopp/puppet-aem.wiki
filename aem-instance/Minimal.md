@@ -3,7 +3,7 @@
 
 This is the minimal required `aem::instance` resource definition to install AEM.
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source => '/path/to/aem-quickstart.jar',
 }

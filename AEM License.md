@@ -5,7 +5,7 @@ The `aem::license` resource definition is used to create and manage an AEM licen
 
 This is an example for defining an AEM instance, and a license.
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source         => '/path/to/aem-quickstart.jar',
 }
@@ -28,7 +28,7 @@ Aem::License['aem'] ~> Aem::Service['aem-aem']
 
 In the event you changed the default AEM user/group.
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source  => '/path/to/aem-quickstart.jar',
   service => 'unmanaged',
@@ -52,7 +52,7 @@ Aem::License['aem'] ~> Aem::Service['aem-aem']
 
 In the event you changed the default AEM installation folder:
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source => '/path/to/aem-quickstart.jar',
   home   => '/opt/aem/author',

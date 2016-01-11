@@ -3,8 +3,7 @@
 
 You can specify the port on which AEM will listen. (See [AEM documentation](https://docs.adobe.com/docs/en/aem/6-1/deploy/custom-standalone-install.html#Changing the Port Number by Renaming the File))
 
-
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source => '/path/to/aem-quickstart.jar',
   port   => 8080,

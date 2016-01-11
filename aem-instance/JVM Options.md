@@ -3,7 +3,7 @@
 
 You can start with arbitrary JVM Options, if you need to fine tune garbage collection or heap dump on out-of-memory errors.
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source   => '/path/to/aem-quickstart.jar',
   jvm_opts => 'XX:+PrintGCDetails -XX:+PrintGCTimeStamps -XX:+PrintGCDateStamps -XX:+PrintTenuringDistribution -XX:+PrintGCApplicationStoppedTime -XX:+HeapDumpOnOutOfMemoryError'

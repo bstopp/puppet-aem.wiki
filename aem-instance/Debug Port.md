@@ -3,7 +3,7 @@
 
 You can start AEM with it listening for socket debugging requests. (See [AEM Help](https://helpx.adobe.com/experience-manager/kb/CQ5HowToSetupRemoteDebuggingWithEclipse.html))
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source     => '/path/to/aem-quickstart.jar',
   debug_port => 30303,

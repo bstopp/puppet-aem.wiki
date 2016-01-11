@@ -10,3 +10,5 @@ The AEM module installs, configures and manages AEM installations, licenses, and
 * [aem::license](AEM License)
 * [aem::service](AEM Service)
 * [aem::osgi::config](AEM OSGi Config)
+* [aem::dispatcher](AEM Dispatcher)
+* [aem::dispatcher::farm](AEM Dispatcher Farm)

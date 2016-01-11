@@ -3,7 +3,7 @@
 
 This example shows how to customize the user/group which own the files in the installation. (Normal policies apply, see Puppet Provider _execute(*args)_ DSL defintion.)
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source => '/path/to/aem-quickstart.jar',
   user   => 'vagrant',
@@ -19,7 +19,7 @@ aem::instance { 'aem' :
 
 By default, the AEM Module will manage the user/group specified in the resource defintion. This can be disabled using the *manage_** attributes.
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source       => '/path/to/aem-quickstart.jar',
   manage_group => false,

@@ -3,7 +3,7 @@
 
 This example shows how to customize the home directory in which AEM will be installed. (Normal policies apply, see Puppet Provider _execute(*args)_ DSL defintion.)
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source => '/path/to/aem-quickstart.jar',
   home   => '/opt/aem/author',
@@ -18,7 +18,7 @@ aem::instance { 'aem' :
 
 By default, the AEM Module will manage the home directory specified in the resource defintion. This can be disabled using the *manage_** attributes.
 
-~~~
+~~~ puppet
 aem::instance { 'aem' :
   source      => '/path/to/aem-quickstart.jar',
   home        => '/opt/aem/author',

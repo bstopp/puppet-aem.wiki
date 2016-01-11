@@ -11,8 +11,7 @@ You can provide OSGi configurations to be applied prior to the initial AEM Start
 
 This parameter creates `aem::osgi::config` resources with *type => file*
 
-~~~
-
+~~~ puppet
 $osgi = {
   'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService' => {
     'mongouri'        => 'mongodb://localhost:27017',
