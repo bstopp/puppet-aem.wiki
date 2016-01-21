@@ -14,8 +14,36 @@ This parameter creates `aem::osgi::config` resources with *type => file*
 ~~~ puppet
 $osgi = {
   'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService' => {
-    'mongouri'        => 'mongodb://localhost:27017',
-    'db'              => 'aem',
+    'properties' => {
+      'mongouri'        => 'mongodb://localhost:27017',
+      'db'              => 'aem',
+    }
+  }
+}
+
+
+aem::instance { 'aem' :
+  source       => '/path/to/aem-quickstart.jar',
+  osgi_configs => $osgi,
+}
+~~~
+
+**AEM will be configured as defined in the [Minimal Example](https://github.com/bstopp/puppet-aem/wiki/Minimal), with the following additions:**
+
+* Use Mongo for the Document Store
+
+### Single Configuration w/ PID
+
+This parameter creates `aem::osgi::config` resources with *type => file*
+
+~~~ puppet
+$osgi = {
+  'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService' => {
+    'pid'        => 'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService',
+    'properties' => {
+      'mongouri'        => 'mongodb://localhost:27017',
+      'db'              => 'aem',
+    }
   }
 }
 
@@ -38,15 +66,19 @@ You can provide an array of OSGi configurations to be applied.
 $osgi = [
   {
     'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService' => {
-      'mongouri'        => 'mongodb://localhost:27017',
-      'db'              => 'aem',
-      'customBlobStore' => true,
+      'properties' => {
+        'mongouri'        => 'mongodb://localhost:27017',
+        'db'              => 'aem',
+        'customBlobStore' => true,
+      }
     },
     'org.apache.jackrabbit.oak.plugins.blob.datastore.S3DataStore' => {
-      'accessKey' => 'username',
-      'secretKey' => 'password',
-      's3Bucket'  => 'bucket-name',
-      's3Region'  => 'aws-region',
+      'properties' => {
+        'accessKey' => 'username',
+        'secretKey' => 'password',
+        's3Bucket'  => 'bucket-name',
+        's3Region'  => 'aws-region',
+      }
     }
   }
 ]
