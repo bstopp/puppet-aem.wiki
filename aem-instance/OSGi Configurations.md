@@ -14,10 +14,8 @@ This parameter creates `aem::osgi::config` resources with *type => file*
 ~~~ puppet
 $osgi = {
   'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService' => {
-    'properties' => {
-      'mongouri'        => 'mongodb://localhost:27017',
-      'db'              => 'aem',
-    }
+    'mongouri'        => 'mongodb://localhost:27017',
+    'db'              => 'aem',
   }
 }
 
@@ -38,7 +36,7 @@ This parameter creates `aem::osgi::config` resources with *type => file*
 
 ~~~ puppet
 $osgi = {
-  'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService' => {
+  'DocumentNodeStoreService-Author' => {
     'pid'        => 'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService',
     'properties' => {
       'mongouri'        => 'mongodb://localhost:27017',
@@ -66,13 +64,47 @@ You can provide an array of OSGi configurations to be applied.
 $osgi = [
   {
     'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService' => {
+      'mongouri'        => 'mongodb://localhost:27017',
+      'db'              => 'aem',
+      'customBlobStore' => true,
+    },
+    'org.apache.jackrabbit.oak.plugins.blob.datastore.S3DataStore' => {
+      'accessKey' => 'username',
+      'secretKey' => 'password',
+      's3Bucket'  => 'bucket-name',
+      's3Region'  => 'aws-region',
+    }
+  }
+]
+
+aem::instance { 'aem' :
+  source       => '/path/to/aem-quickstart.jar',
+  osgi_configs => $osgi,
+}
+~~~
+
+**AEM will be configured as defined in the [Minimal Example](https://github.com/bstopp/puppet-aem/wiki/Minimal), with the following additions:**
+
+* Use Mongo for the Document Store
+* Use Amazon's S3 Bucket for the Blob Data Store
+
+### Multiple Configurations w/ PID
+
+You can provide an array of OSGi configurations to be applied.
+
+~~~
+$osgi = [
+  {
+    'DocumentNodeStoreService-Author' => {
+      'pid'        => 'org.apache.jackrabbit.oak.plugins.document.DocumentNodeStoreService', 
       'properties' => {
         'mongouri'        => 'mongodb://localhost:27017',
         'db'              => 'aem',
         'customBlobStore' => true,
       }
     },
-    'org.apache.jackrabbit.oak.plugins.blob.datastore.S3DataStore' => {
+    'S3DataStore-Author' => {
+      'pid'        => 'org.apache.jackrabbit.oak.plugins.blob.datastore.S3DataStore',
       'properties' => {
         'accessKey' => 'username',
         'secretKey' => 'password',
